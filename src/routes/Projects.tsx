@@ -41,7 +41,7 @@ export default function Projects() {
                 <img
                   src={p.cover_image_url}
                   alt=""
-                  className="w-full h-44 object-cover rounded-lg mb-3"
+                  className="w-full h-80 object-cover rounded-lg mb-3"
                 />
               )}
               <h3 className="text-lg font-semibold mb-1">

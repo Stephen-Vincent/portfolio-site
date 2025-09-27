@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { getProjectBySlug, type Project } from "../features/projects/api";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import LikeButton from "../components/LikeButton";
 
 export default function Project() {
   const { slug } = useParams();
@@ -52,6 +53,9 @@ export default function Project() {
         ← Back to Projects
       </Link>
       <h1 className="text-3xl font-bold mt-2 mb-3">{project.title}</h1>
+      <div className="mb-4">
+        <LikeButton entity="project" id={project.id} />
+      </div>
 
       {project.cover_image_url && (
         <img
@@ -72,6 +76,21 @@ export default function Project() {
             Visit project ↗
           </a>
         </p>
+      )}
+
+      {project.youtube_url && (
+        <div className="mb-6">
+          <iframe
+            width="100%"
+            height="420"
+            src={project.youtube_url.replace("watch?v=", "embed/")}
+            title="YouTube video player"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            className="rounded-xl"
+          ></iframe>
+        </div>
       )}
 
       {project.content_md ? (

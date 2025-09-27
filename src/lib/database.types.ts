@@ -14,6 +14,73 @@ export type Database = {
   }
   public: {
     Tables: {
+      post_comments: {
+        Row: {
+          author_name: string
+          body: string
+          created_at: string
+          id: string
+          post_id: string
+          status: Database["public"]["Enums"]["comment_status"]
+          updated_at: string
+        }
+        Insert: {
+          author_name: string
+          body: string
+          created_at?: string
+          id?: string
+          post_id: string
+          status?: Database["public"]["Enums"]["comment_status"]
+          updated_at?: string
+        }
+        Update: {
+          author_name?: string
+          body?: string
+          created_at?: string
+          id?: string
+          post_id?: string
+          status?: Database["public"]["Enums"]["comment_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      post_likes: {
+        Row: {
+          client_token: string
+          created_at: string
+          id: string
+          post_id: string
+        }
+        Insert: {
+          client_token: string
+          created_at?: string
+          id?: string
+          post_id: string
+        }
+        Update: {
+          client_token?: string
+          created_at?: string
+          id?: string
+          post_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_likes_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       posts: {
         Row: {
           content_md: string | null
@@ -27,6 +94,7 @@ export type Database = {
           title: string
           updated_at: string
           user_id: string
+          youtube_url: string | null
         }
         Insert: {
           content_md?: string | null
@@ -40,6 +108,7 @@ export type Database = {
           title: string
           updated_at?: string
           user_id?: string
+          youtube_url?: string | null
         }
         Update: {
           content_md?: string | null
@@ -53,6 +122,7 @@ export type Database = {
           title?: string
           updated_at?: string
           user_id?: string
+          youtube_url?: string | null
         }
         Relationships: []
       }
@@ -63,6 +133,7 @@ export type Database = {
           created_at: string
           display_name: string | null
           id: string
+          is_admin: boolean
           updated_at: string
         }
         Insert: {
@@ -71,6 +142,7 @@ export type Database = {
           created_at?: string
           display_name?: string | null
           id: string
+          is_admin?: boolean
           updated_at?: string
         }
         Update: {
@@ -79,9 +151,39 @@ export type Database = {
           created_at?: string
           display_name?: string | null
           id?: string
+          is_admin?: boolean
           updated_at?: string
         }
         Relationships: []
+      }
+      project_likes: {
+        Row: {
+          client_token: string
+          created_at: string
+          id: string
+          project_id: string
+        }
+        Insert: {
+          client_token: string
+          created_at?: string
+          id?: string
+          project_id: string
+        }
+        Update: {
+          client_token?: string
+          created_at?: string
+          id?: string
+          project_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_likes_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       projects: {
         Row: {
@@ -96,7 +198,8 @@ export type Database = {
           tags: string[]
           title: string
           updated_at: string
-          user_id: string
+          user_id: string | null
+          youtube_url: string | null
         }
         Insert: {
           content_md?: string | null
@@ -110,7 +213,8 @@ export type Database = {
           tags?: string[]
           title: string
           updated_at?: string
-          user_id?: string
+          user_id?: string | null
+          youtube_url?: string | null
         }
         Update: {
           content_md?: string | null
@@ -124,7 +228,8 @@ export type Database = {
           tags?: string[]
           title?: string
           updated_at?: string
-          user_id?: string
+          user_id?: string | null
+          youtube_url?: string | null
         }
         Relationships: []
       }
@@ -133,10 +238,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      unlike_post: {
+        Args: { p_client_token: string; p_post_id: string }
+        Returns: undefined
+      }
+      unlike_project: {
+        Args: { p_client_token: string; p_project_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
-      [_ in never]: never
+      comment_status: "pending" | "approved" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -263,6 +375,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      comment_status: ["pending", "approved", "rejected"],
+    },
   },
 } as const
